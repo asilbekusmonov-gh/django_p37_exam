@@ -1,0 +1,93 @@
+<div id="snippetContent">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <div class="container">
+        <div class="container-fluid p-0">
+            <h1 class="h3 mb-3">Todos</h1>
+            <li class="nav-item list-unstyled mb-3">
+                <div class="search-box">
+                    <form class="position-relative" method="get" action="{% url 'todo_page' %}">
+                        <input class="form-control search-input"
+                               type="search"
+                               name="search"
+                               placeholder="Search todos..."
+                               value="{{ request.GET.search }}"
+                               aria-label="Search"/>
+                    </form>
+                </div>
+            </li>
+
+            <div class="row">
+                <div class="col-xl-8">
+                    <div class="card">
+                        <div class="card-header pb-0">
+                            <h5 class="card-title mb-0">Todos</h5>
+                        </div>
+
+                        <div class="card-body">
+                            <table class="table table-striped" style="width:100%">
+                                <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Completed</th>
+                                </tr>
+                                </thead>
+
+                                <tbody>
+                                {% for todo in todos %}
+                                    <tr>
+                                        <td>
+                                            <a href="{% url 'todo_detail' todo.pk %}"
+                                               class="text-dark font-weight-bold">
+                                                {{ todo.title }}
+                                            </a>
+                                        </td>
+
+                                        {% if todo.completed %}
+                                            <td><span class="badge badge-success">Completed</span></td>
+                                        {% else %}
+                                            <td><span class="badge badge-danger">Not completed</span></td>
+                                        {% endif %}
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="2" class="text-center">No todos found 😢</td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="card p-3">
+                        <h5>Info</h5>
+                        <p>Click on a todo title to see details.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        body {
+            margin-top: 20px;
+            background-color: #f7f7fc;
+        }
+
+        .card {
+            margin-bottom: 24px;
+            box-shadow: 0 0 0.875rem 0 rgba(33, 37, 41, .05);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</div>

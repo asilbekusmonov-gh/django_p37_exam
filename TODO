@@ -1,0 +1,26 @@
+Project: The Local District Service Aggregator
+
+Create database:
+ListLocalService(name)
+Workers(name, contact, price=, picture, location, active=boolean, foreign key)
+
+admin.py
+Admin panel
+
+
+views
+
+url
+
+
+frontend(template)
+
+
+
+
+def form_valid(self, form):
+    form.instance.owner = self.request.user
+    return super().form_valid(form)
+
+
+
